@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>IRO - Issues Reporting Outlet | AAUA Community</title>
+<meta name="description" content="A civic reporting outlet for AAUA students and Akungba-Akoko community indigenes to log and track local issues." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Public+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #f3f4ef;
+    --surface: #ffffff;
+    --surface-2: #f8f9f5;
+    --ink: #15201b;
+    --muted: #5c6b63;
+    --faint: #8a978f;
+    --line: #dde2da;
+    --line-strong: #c7cec3;
+    --pine: #1c4b3a;
+    --pine-600: #163b2e;
+    --pine-tint: #e6efe9;
+    --ochre: #b57e17;
+    --ochre-tint: #f6ecd6;
+    --danger: #a8341f;
+    --danger-tint: #f7e2dc;
+    --sky: #2b5e78;
+    --sky-tint: #dfeaef;
+    --radius: 10px;
+    --radius-sm: 7px;
+    --shadow: 0 1px 2px rgba(21,32,27,.05), 0 8px 24px -12px rgba(21,32,27,.18);
+    --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --display: "Space Grotesk", system-ui, sans-serif;
+    --body: "Public Sans", system-ui, -apple-system, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.15; margin: 0; letter-spacing: -0.01em; }
+  a { color: var(--pine); }
+  button { font-family: inherit; cursor: pointer; }
+  .mono { font-family: var(--mono); }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--faint);
+    font-weight: 500;
+  }
+
+  /* ---------- Top bar ---------- */
+  .topline { height: 4px; background: linear-gradient(90deg, var(--pine) 0 60%, var(--ochre) 60% 100%); }
+  header.site {
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+    position: sticky; top: 0; z-index: 40;
+  }
+  .wrap { width: min(1080px, 92vw); margin: 0 auto; }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
+  .seal {
+    width: 38px; height: 38px; border-radius: 9px;
+    background: var(--pine); color: #fff;
+    display: grid; place-items: center;
+    font-family: var(--display); font-weight: 700; font-size: 15px;
+    box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.18);
+  }
+  .brand b { font-family: var(--display); font-size: 18px; letter-spacing: -.01em; display: block; }
+  .brand span { font-size: 11.5px; color: var(--muted); font-family: var(--mono); letter-spacing: .04em; }
+  nav.views { display: flex; gap: 4px; background: var(--surface-2); padding: 4px; border-radius: 999px; border: 1px solid var(--line); }
+  nav.views button {
+    border: 0; background: transparent; color: var(--muted);
+    font-size: 13.5px; font-weight: 600; padding: 7px 16px; border-radius: 999px;
+    transition: background .18s, color .18s;
+  }
+  nav.views button[aria-selected="true"] { background: var(--pine); color: #fff; }
+
+  main { padding: 0 0 80px; }
+  .view { display: none; }
+  .view.active { display: block; animation: rise .35s ease both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  /* ---------- Hero ---------- */
+  .hero { padding: 48px 0 30px; border-bottom: 1px solid var(--line); }
+  .hero .eyebrow { margin-bottom: 14px; }
+  .hero h1 { font-size: clamp(30px, 5vw, 46px); max-width: 15ch; }
+  .hero p { color: var(--muted); font-size: 17px; max-width: 56ch; margin: 16px 0 26px; }
+  .hero .cta-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  .btn {
+    border: 1px solid transparent; border-radius: var(--radius-sm);
+    font-weight: 600; font-size: 15px; padding: 12px 20px;
+    display: inline-flex; align-items: center; gap: 8px;
+    transition: transform .12s, background .18s, border-color .18s;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary { background: var(--pine); color: #fff; }
+  .btn-primary:hover { background: var(--pine-600); }
+  .btn-ghost { background: transparent; color: var(--pine); border-color: var(--line-strong); }
+  .btn-ghost:hover { background: var(--pine-tint); border-color: var(--pine-tint); }
+  .hero-stats { display: flex; gap: 28px; margin-top: 34px; flex-wrap: wrap; }
+  .hero-stats div b { font-family: var(--display); font-size: 26px; display: block; }
+  .hero-stats div span { font-size: 12.5px; color: var(--muted); font-family: var(--mono); letter-spacing: .04em; }
+
+  /* ---------- Form ---------- */
+  .grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 30px; align-items: start; padding-top: 34px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+  .card-h { padding: 20px 24px 14px; border-bottom: 1px solid var(--line); }
+  .card-h h2 { font-size: 19px; }
+  .card-h p { margin: 6px 0 0; font-size: 13.5px; color: var(--muted); }
+  form.report { padding: 22px 24px 26px; }
+  .field { margin-bottom: 18px; }
+  .field label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 7px; }
+  .field label .req { color: var(--danger); }
+  .hint { font-size: 12px; color: var(--faint); margin-top: 6px; }
+  input, select, textarea {
+    width: 100%; font-family: inherit; font-size: 14.5px; color: var(--ink);
+    background: var(--surface-2); border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm); padding: 11px 12px; transition: border-color .15s, box-shadow .15s, background .15s;
+  }
+  textarea { resize: vertical; min-height: 108px; }
+  input:focus, select:focus, textarea:focus {
+    outline: none; border-color: var(--pine); background: #fff;
+    box-shadow: 0 0 0 3px var(--pine-tint);
+  }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    border: 1px solid var(--line-strong); background: var(--surface-2);
+    border-radius: 999px; padding: 8px 14px; font-size: 13px; font-weight: 500; color: var(--muted);
+    transition: all .15s;
+  }
+  .chip[aria-pressed="true"] { background: var(--pine); border-color: var(--pine); color: #fff; }
+  .switch-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius-sm); }
+  .switch-row .txt b { font-size: 13.5px; }
+  .switch-row .txt p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+  .switch { position: relative; width: 44px; height: 26px; flex: none; }
+  .switch input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+  .track { position: absolute; inset: 0; background: var(--line-strong); border-radius: 999px; transition: background .18s; }
+  .track::after { content: ""; position: absolute; width: 20px; height: 20px; background: #fff; border-radius: 50%; top: 3px; left: 3px; transition: transform .18s; box-shadow: 0 1px 2px rgba(0,0,0,.25); }
+  .switch input:checked + .track { background: var(--pine); }
+  .switch input:checked + .track::after { transform: translateX(18px); }
+  .switch input:focus-visible + .track { box-shadow: 0 0 0 3px var(--pine-tint); }
+  .form-actions { display: flex; align-items: center; gap: 14px; margin-top: 6px; }
+  .err { color: var(--danger); font-size: 12.5px; margin-top: 4px; min-height: 1px; }
+
+  /* Sidebar guidance */
+  .aside .card { padding: 22px 24px; margin-bottom: 20px; }
+  .aside h3 { font-size: 15px; margin-bottom: 12px; }
+  .aside ol { margin: 0; padding-left: 18px; color: var(--muted); font-size: 13.5px; }
+  .aside ol li { margin-bottom: 9px; }
+  .aside ol li b { color: var(--ink); font-weight: 600; }
+  .note { background: var(--ochre-tint); border: 1px solid #ecd9ac; border-radius: var(--radius-sm); padding: 13px 15px; font-size: 13px; color: #6d5410; }
+  .note b { display: block; margin-bottom: 3px; }
+
+  /* ---------- Confirmation ---------- */
+  .confirm { text-align: center; padding: 40px 24px; }
+  .confirm .tick { width: 56px; height: 56px; border-radius: 50%; background: var(--pine-tint); color: var(--pine); display: grid; place-items: center; margin: 0 auto 18px; font-size: 26px; }
+  .confirm h2 { font-size: 22px; }
+  .confirm p { color: var(--muted); max-width: 42ch; margin: 10px auto 20px; }
+  .ref-badge { font-family: var(--mono); font-size: 20px; font-weight: 600; letter-spacing: .05em; background: var(--surface-2); border: 1px dashed var(--line-strong); border-radius: var(--radius-sm); padding: 12px 22px; display: inline-block; color: var(--pine); }
+
+  /* ---------- Register / dashboard ---------- */
+  .stat-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; padding-top: 30px; }
+  .stat { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
+  .stat b { font-family: var(--display); font-size: 30px; display: block; line-height: 1; }
+  .stat span { font-size: 12px; color: var(--muted); font-family: var(--mono); letter-spacing: .05em; text-transform: uppercase; }
+  .stat.accent b { color: var(--ochre); }
+  .stat.danger b { color: var(--danger); }
+  .stat.pine b { color: var(--pine); }
+
+  .toolbar { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin: 28px 0 18px; }
+  .toolbar .search { flex: 1 1 240px; }
+  .toolbar select { width: auto; min-width: 150px; }
+  .count-label { font-size: 13px; color: var(--muted); font-family: var(--mono); }
+
+  .issue { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; margin-bottom: 14px; transition: border-color .15s, box-shadow .15s; }
+  .issue:hover { border-color: var(--line-strong); box-shadow: var(--shadow); }
+  .issue-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
+  .issue-ref { font-family: var(--mono); font-size: 12px; color: var(--faint); letter-spacing: .04em; }
+  .issue h3 { font-size: 17px; margin: 5px 0 8px; }
+  .issue .desc { color: var(--muted); font-size: 14px; margin: 0 0 12px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+  .tag { font-size: 11.5px; font-weight: 600; padding: 3px 10px; border-radius: 999px; font-family: var(--mono); letter-spacing: .02em; }
+  .tag.cat { background: var(--pine-tint); color: var(--pine); }
+  .tag.loc { background: var(--sky-tint); color: var(--sky); }
+  .tag.role { background: var(--surface-2); color: var(--muted); border: 1px solid var(--line); }
+  .status { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; padding: 5px 12px; border-radius: 999px; white-space: nowrap; }
+  .status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; }
+  .status.open { background: var(--ochre-tint); color: #7a5c0f; }
+  .status.open::before { background: var(--ochre); }
+  .status.review { background: var(--sky-tint); color: var(--sky); }
+  .status.review::before { background: var(--sky); }
+  .status.resolved { background: var(--pine-tint); color: var(--pine); }
+  .status.resolved::before { background: var(--pine); }
+  .urg { font-family: var(--mono); font-size: 11px; letter-spacing: .04em; color: var(--faint); }
+  .urg.high { color: var(--danger); font-weight: 600; }
+  .issue-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+  .empty { text-align: center; padding: 50px 20px; color: var(--muted); }
+  .empty svg { opacity: .4; margin-bottom: 10px; }
+
+  footer.site { border-top: 1px solid var(--line); padding: 26px 0; color: var(--faint); font-size: 12.5px; }
+  footer.site .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  footer.site a { color: var(--muted); }
+
+  /* Responsive */
+  @media (max-width: 860px) {
+    .grid { grid-template-columns: 1fr; }
+    .stat-row { grid-template-columns: repeat(2, 1fr); }
+    .aside { order: -1; }
+  }
+  @media (max-width: 520px) {
+    .two { grid-template-columns: 1fr; }
+    .bar { flex-wrap: wrap; }
+    .hero-stats { gap: 20px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+<div class="topline"></div>
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="#" aria-label="IRO home">
+      <span class="seal">IRO</span>
+      <span>
+        <b>Issues Reporting Outlet</b>
+        <span>AAUA &amp; Akungba-Akoko Community</span>
+      </span>
+    </a>
+    <nav class="views" role="tablist" aria-label="Views">
+      <button id="tab-report" role="tab" aria-selected="true" aria-controls="view-report">Report</button>
+      <button id="tab-register" role="tab" aria-selected="false" aria-controls="view-register">Register</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ========== REPORT VIEW ========== -->
+  <section id="view-report" class="view active" role="tabpanel" aria-labelledby="tab-report">
+    <div class="wrap hero">
+      <p class="eyebrow">CSC 426 · Software Engineering · AAUA</p>
+      <h1>Report a community issue. Get a tracked case reference.</h1>
+      <p>IRO is a shared outlet for AAUA students and the indigenes of Akungba, Iwaro, Etioro and Ayegunle to log local problems - security, roads, water, power, town-gown friction - and follow them to resolution.</p>
+      <div class="cta-row">
+        <button class="btn btn-primary" data-scroll="reportForm">File a report</button>
+        <button class="btn btn-ghost" data-goto="register">View the register</button>
+      </div>
+      <div class="hero-stats" id="heroStats"></div>
+    </div>
+
+    <div class="wrap grid">
+      <!-- Form / confirmation swaps in here -->
+      <div class="card" id="formCard">
+        <div class="card-h">
+          <h2>New issue report</h2>
+          <p>Fields marked <span style="color:var(--danger)">*</span> are required. You may report anonymously.</p>
+        </div>
+        <form class="report" id="reportForm" novalidate>
+          <div class="field">
+            <label>Who is reporting? <span class="req">*</span></label>
+            <div class="chips" id="roleChips" role="group" aria-label="Reporter role"></div>
+            <div class="err" id="err-role"></div>
+          </div>
+
+          <div class="two">
+            <div class="field">
+              <label for="community">Community / area <span class="req">*</span></label>
+              <select id="community" required>
+                <option value="">Select area…</option>
+                <option>AAUA Campus</option>
+                <option>Akungba</option>
+                <option>Iwaro</option>
+                <option>Etioro</option>
+                <option>Ayegunle</option>
+                <option>Other (Akoko)</option>
+              </select>
+              <div class="err" id="err-community"></div>
+            </div>
+            <div class="field">
+              <label for="category">Issue category <span class="req">*</span></label>
+              <select id="category" required>
+                <option value="">Select category…</option>
+                <option>Security</option>
+                <option>Roads &amp; Transport</option>
+                <option>Water &amp; Power</option>
+                <option>Sanitation</option>
+                <option>Accommodation</option>
+                <option>Town-Gown Relations</option>
+                <option>Health</option>
+                <option>Other</option>
+              </select>
+              <div class="err" id="err-category"></div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="title">Short title <span class="req">*</span></label>
+            <input id="title" type="text" maxlength="90" placeholder="e.g. Streetlight out along Ibaka-campus road" required />
+            <div class="err" id="err-title"></div>
+          </div>
+
+          <div class="field">
+            <label for="description">What is the issue? <span class="req">*</span></label>
+            <textarea id="description" maxlength="1200" placeholder="Describe what is happening, since when, and who is affected." required></textarea>
+            <div class="hint">Be specific. Avoid names of private individuals unless necessary.</div>
+            <div class="err" id="err-description"></div>
+          </div>
+
+          <div class="two">
+            <div class="field">
+              <label for="location">Specific location</label>
+              <input id="location" type="text" maxlength="120" placeholder="Landmark, street, or hall" />
+            </div>
+            <div class="field">
+              <label for="urgency">Urgency <span class="req">*</span></label>
+              <select id="urgency" required>
+                <option value="Low">Low - can wait</option>
+                <option value="Medium" selected>Medium - needs attention</option>
+                <option value="High">High - safety risk / urgent</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="switch-row">
+              <div class="txt">
+                <b>Report anonymously</b>
+                <p>Hide your contact from the public register.</p>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="anon" />
+                <span class="track"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="field" id="contactField">
+            <label for="contact">Contact (phone or email)</label>
+            <input id="contact" type="text" maxlength="80" placeholder="So the outlet can reach you on progress" />
+            <div class="hint">Optional. Never shown publicly.</div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Submit report</button>
+            <button type="reset" class="btn btn-ghost">Clear</button>
+          </div>
+        </form>
+      </div>
+
+      <aside class="aside">
+        <div class="card">
+          <h3>How a report is handled</h3>
+          <ol>
+            <li><b>Logged.</b> You get a case reference like <span class="mono">IRO-2026-0007</span>.</li>
+            <li><b>Reviewed.</b> The outlet team routes it to the right desk.</li>
+            <li><b>Resolved.</b> Status moves Open → In&nbsp;Review → Resolved on the register.</li>
+          </ol>
+        </div>
+        <div class="card">
+          <div class="note">
+            <b>Emergency?</b>
+            For an active security threat, call the AAUA Security desk or local authorities first. IRO is for tracking and follow-up, not live emergency response.
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ========== REGISTER VIEW ========== -->
+  <section id="view-register" class="view" role="tabpanel" aria-labelledby="tab-register">
+    <div class="wrap hero" style="padding-bottom:8px">
+      <p class="eyebrow">Public case register</p>
+      <h1 style="font-size:clamp(26px,4vw,36px)">Community issue register</h1>
+      <p>Every report filed through IRO, with its current status. Anonymous entries hide the reporter only.</p>
+    </div>
+    <div class="wrap">
+      <div class="stat-row" id="statRow"></div>
+
+      <div class="toolbar">
+        <div class="search"><input id="search" type="search" placeholder="Search titles, references, areas…" aria-label="Search register" /></div>
+        <select id="filterCategory" aria-label="Filter by category"><option value="">All categories</option></select>
+        <select id="filterStatus" aria-label="Filter by status">
+          <option value="">All statuses</option>
+          <option>Open</option>
+          <option>In Review</option>
+          <option>Resolved</option>
+        </select>
+        <span class="count-label" id="countLabel"></span>
+      </div>
+
+      <div id="issueList"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span>IRO - Issues Reporting Outlet · Coursework prototype for CSC&nbsp;426, Adekunle Ajasin University, Akungba-Akoko.</span>
+    <span>Data stored locally in your browser.</span>
+  </div>
+</footer>
+
+<script>
+"use strict";
+
+/* =========================================================================
+   IRO - Issues Reporting Outlet
+   Object model (see docs/IRO_Object_Listing.md):
+     Issue      - a single reported issue (domain model)
+     IssueStore - persistence + querying (localStorage with in-memory fallback)
+     ReportForm - the report form: input, validation, submission
+     IssueLog   - the register view: stats, filters, rendering
+     IROApp     - top-level controller wiring views and objects together
+   ========================================================================= */
+
+/* ---------- Issue: domain model ---------- */
+class Issue {
+  constructor(data) {
+    this.reference   = data.reference;
+    this.role        = data.role;
+    this.community   = data.community;
+    this.category    = data.category;
+    this.title       = data.title;
+    this.description = data.description;
+    this.location    = data.location || "";
+    this.urgency     = data.urgency || "Medium";
+    this.anonymous   = !!data.anonymous;
+    this.contact     = data.anonymous ? "" : (data.contact || "");
+    this.status      = data.status || "Open";
+    this.createdAt   = data.createdAt || new Date().toISOString();
+  }
+  reporterLabel() { return this.anonymous ? "Anonymous" : this.role; }
+  matches(term) {
+    if (!term) return true;
+    const hay = [this.reference, this.title, this.description, this.community, this.category, this.location]
+      .join(" ").toLowerCase();
+    return hay.includes(term.toLowerCase());
+  }
+}
+
+/* ---------- IssueStore: persistence + queries ---------- */
+class IssueStore {
+  constructor(key = "iro.issues.v1") {
+    this.key = key;
+    this.memory = null;            // in-memory fallback when storage is blocked
+    this.issues = this._load();
+    if (this.issues.length === 0) { this.issues = IssueStore.seed(); this._save(); }
+  }
+
+  _canStorage() {
+    try { const k = "__iro_t"; localStorage.setItem(k, "1"); localStorage.removeItem(k); return true; }
+    catch (e) { return false; }
+  }
+  _load() {
+    if (this._canStorage()) {
+      try { return (JSON.parse(localStorage.getItem(this.key)) || []).map(d => new Issue(d)); }
+      catch (e) { return []; }
+    }
+    return this.memory ? this.memory.map(d => new Issue(d)) : [];
+  }
+  _save() {
+    const raw = this.issues.map(i => ({ ...i }));
+    if (this._canStorage()) { try { localStorage.setItem(this.key, JSON.stringify(raw)); return; } catch (e) {} }
+    this.memory = raw;             // fallback keeps the session working (e.g. inside sandboxed previews)
+  }
+
+  nextReference() {
+    const year = new Date().getFullYear();
+    const nums = this.issues
+      .map(i => /^IRO-(\d{4})-(\d+)$/.exec(i.reference))
+      .filter(m => m && m[1] === String(year))
+      .map(m => parseInt(m[2], 10));
+    const next = (nums.length ? Math.max(...nums) : 0) + 1;
+    return `IRO-${year}-${String(next).padStart(4, "0")}`;
+  }
+  add(data) {
+    const issue = new Issue({ ...data, reference: this.nextReference() });
+    this.issues.unshift(issue);
+    this._save();
+    return issue;
+  }
+  all() { return this.issues.slice(); }
+  filter({ term = "", category = "", status = "" } = {}) {
+    return this.issues.filter(i =>
+      i.matches(term) &&
+      (!category || i.category === category) &&
+      (!status   || i.status === status));
+  }
+  stats() {
+    const s = { total: this.issues.length, open: 0, review: 0, resolved: 0, high: 0 };
+    for (const i of this.issues) {
+      if (i.status === "Open") s.open++;
+      else if (i.status === "In Review") s.review++;
+      else if (i.status === "Resolved") s.resolved++;
+      if (i.urgency === "High" && i.status !== "Resolved") s.high++;
+    }
+    return s;
+  }
+
+  static seed() {
+    const now = Date.now(), day = 86400000;
+    return [
+      { reference: "IRO-2026-0001", role: "Student", community: "AAUA Campus", category: "Water & Power",
+        title: "Frequent power outage in Faculty of Science block", location: "Science Complex",
+        description: "The Science complex has had unstable power for two weeks, disrupting evening practicals and library use.",
+        urgency: "High", status: "In Review", anonymous: false, createdAt: new Date(now-2*day).toISOString() },
+      { reference: "IRO-2026-0002", role: "Indigene", community: "Akungba", category: "Roads & Transport",
+        title: "Potholes on Ibaka road slowing traffic", location: "Ibaka junction",
+        description: "Large potholes near the junction cause bikes and cars to swerve, especially dangerous at night.",
+        urgency: "Medium", status: "Open", anonymous: false, createdAt: new Date(now-4*day).toISOString() },
+      { reference: "IRO-2026-0003", role: "Student", community: "Akungba", category: "Accommodation",
+        title: "Landlord withholding water in off-campus hostel", location: "Behind main gate",
+        description: "A hostel off the main gate has had its borehole locked over a dispute, leaving students without water.",
+        urgency: "High", status: "Open", anonymous: true, createdAt: new Date(now-1*day).toISOString() },
+      { reference: "IRO-2026-0004", role: "Indigene", community: "Iwaro", category: "Sanitation",
+        title: "Blocked drainage causing flooding after rain", location: "Iwaro market road",
+        description: "Drainage along the market road is blocked with refuse; heavy rain floods nearby shops.",
+        urgency: "Medium", status: "Resolved", anonymous: false, createdAt: new Date(now-8*day).toISOString() },
+      { reference: "IRO-2026-0005", role: "Staff", community: "AAUA Campus", category: "Town-Gown Relations",
+        title: "Okada pricing dispute between riders and students", location: "Campus gate",
+        description: "Recurring disagreements over fares at the gate occasionally escalate; a fixed price board is requested.",
+        urgency: "Low", status: "In Review", anonymous: false, createdAt: new Date(now-6*day).toISOString() },
+    ];
+  }
+}
+
+/* ---------- ReportForm: input, validation, submission ---------- */
+class ReportForm {
+  constructor(store, onSubmitted) {
+    this.store = store;
+    this.onSubmitted = onSubmitted;
+    this.roles = ["Student", "Indigene", "Staff", "Visitor"];
+    this.selectedRole = "";
+    this.form = document.getElementById("reportForm");
+    this.card = document.getElementById("formCard");
+    this._buildRoleChips();
+    this._wire();
+  }
+
+  _buildRoleChips() {
+    const box = document.getElementById("roleChips");
+    box.innerHTML = "";
+    this.roles.forEach(r => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "chip"; b.textContent = r;
+      b.setAttribute("aria-pressed", "false");
+      b.addEventListener("click", () => {
+        this.selectedRole = r;
+        [...box.children].forEach(c => c.setAttribute("aria-pressed", c === b ? "true" : "false"));
+        this._clearError("role");
+      });
+      box.appendChild(b);
+    });
+  }
+
+  _wire() {
+    const anon = document.getElementById("anon");
+    const contactField = document.getElementById("contactField");
+    anon.addEventListener("change", () => { contactField.style.opacity = anon.checked ? ".45" : "1"; document.getElementById("contact").disabled = anon.checked; });
+    this.form.addEventListener("submit", e => { e.preventDefault(); this._submit(); });
+    this.form.addEventListener("reset", () => {
+      this.selectedRole = "";
+      [...document.getElementById("roleChips").children].forEach(c => c.setAttribute("aria-pressed", "false"));
+      ["role","community","category","title","description"].forEach(f => this._clearError(f));
+    });
+  }
+
+  _setError(f, msg) { const el = document.getElementById("err-" + f); if (el) el.textContent = msg; }
+  _clearError(f) { this._setError(f, ""); }
+
+  _validate(v) {
+    let ok = true;
+    if (!this.selectedRole) { this._setError("role", "Please choose who is reporting."); ok = false; }
+    if (!v.community)   { this._setError("community", "Select an area."); ok = false; }
+    if (!v.category)    { this._setError("category", "Select a category."); ok = false; }
+    if (v.title.length < 6)       { this._setError("title", "Give a slightly longer title."); ok = false; }
+    if (v.description.length < 15) { this._setError("description", "Add a bit more detail."); ok = false; }
+    return ok;
+  }
+
+  _submit() {
+    ["role","community","category","title","description"].forEach(f => this._clearError(f));
+    const v = {
+      role: this.selectedRole,
+      community: document.getElementById("community").value,
+      category: document.getElementById("category").value,
+      title: document.getElementById("title").value.trim(),
+      description: document.getElementById("description").value.trim(),
+      location: document.getElementById("location").value.trim(),
+      urgency: document.getElementById("urgency").value,
+      anonymous: document.getElementById("anon").checked,
+      contact: document.getElementById("contact").value.trim(),
+    };
+    if (!this._validate(v)) return;
+    const issue = this.store.add(v);
+    this._showConfirmation(issue);
+    this.onSubmitted();
+  }
+
+  _showConfirmation(issue) {
+    this.card.innerHTML = `
+      <div class="confirm">
+        <div class="tick" aria-hidden="true">✓</div>
+        <h2>Report received</h2>
+        <p>Your issue has been logged to the community register. Save this reference to follow its progress.</p>
+        <div class="ref-badge">${issue.reference}</div>
+        <div style="margin-top:24px; display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+          <button class="btn btn-primary" id="fileAnother">File another report</button>
+          <button class="btn btn-ghost" id="seeRegister">See it on the register</button>
+        </div>
+      </div>`;
+    document.getElementById("fileAnother").addEventListener("click", () => location.reload());
+    document.getElementById("seeRegister").addEventListener("click", () => this.onGoRegister && this.onGoRegister());
+  }
+}
+
+/* ---------- IssueLog: register rendering ---------- */
+class IssueLog {
+  constructor(store) {
+    this.store = store;
+    this.listEl   = document.getElementById("issueList");
+    this.searchEl = document.getElementById("search");
+    this.catEl    = document.getElementById("filterCategory");
+    this.statusEl = document.getElementById("filterStatus");
+    this.countEl  = document.getElementById("countLabel");
+    this._populateCategoryFilter();
+    [this.searchEl, this.catEl, this.statusEl].forEach(el => el.addEventListener("input", () => this.render()));
+  }
+
+  _populateCategoryFilter() {
+    const cats = [...new Set(this.store.all().map(i => i.category))].sort();
+    cats.forEach(c => { const o = document.createElement("option"); o.textContent = c; this.catEl.appendChild(o); });
+  }
+
+  _statusClass(s) { return s === "Resolved" ? "resolved" : s === "In Review" ? "review" : "open"; }
+  _fmtDate(iso) { return new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }); }
+  _escape(t) { const d = document.createElement("div"); d.textContent = t; return d.innerHTML; }
+
+  renderStats() {
+    const s = this.store.stats();
+    document.getElementById("statRow").innerHTML = `
+      <div class="stat pine"><b>${s.total}</b><span>Total reports</span></div>
+      <div class="stat accent"><b>${s.open}</b><span>Open</span></div>
+      <div class="stat"><b>${s.review}</b><span>In review</span></div>
+      <div class="stat danger"><b>${s.high}</b><span>Urgent · unresolved</span></div>`;
+    // Hero mini-stats mirror
+    document.getElementById("heroStats").innerHTML = `
+      <div><b>${s.total}</b><span>REPORTS LOGGED</span></div>
+      <div><b>${s.resolved}</b><span>RESOLVED</span></div>
+      <div><b>${s.open + s.review}</b><span>IN PROGRESS</span></div>`;
+  }
+
+  render() {
+    this.renderStats();
+    const term = this.searchEl.value.trim();
+    const results = this.store.filter({ term, category: this.catEl.value, status: this.statusEl.value });
+    this.countEl.textContent = `${results.length} of ${this.store.all().length} shown`;
+
+    if (results.length === 0) {
+      this.listEl.innerHTML = `
+        <div class="empty">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <p>No reports match your filters.</p>
+        </div>`;
+      return;
+    }
+
+    this.listEl.innerHTML = results.map(i => `
+      <article class="issue">
+        <div class="issue-top">
+          <div>
+            <div class="issue-ref">${i.reference}</div>
+            <h3>${this._escape(i.title)}</h3>
+          </div>
+          <span class="status ${this._statusClass(i.status)}">${i.status}</span>
+        </div>
+        <p class="desc">${this._escape(i.description)}</p>
+        <div class="tags">
+          <span class="tag cat">${this._escape(i.category)}</span>
+          <span class="tag loc">${this._escape(i.community)}</span>
+          <span class="tag role">${this._escape(i.reporterLabel())}</span>
+          <span class="urg ${i.urgency === "High" ? "high" : ""}">● ${i.urgency} urgency</span>
+        </div>
+        <div class="issue-foot">
+          <span class="issue-ref">${i.location ? this._escape(i.location) + " · " : ""}Filed ${this._fmtDate(i.createdAt)}</span>
+        </div>
+      </article>`).join("");
+  }
+}
+
+/* ---------- IROApp: top-level controller ---------- */
+class IROApp {
+  constructor() {
+    this.store = new IssueStore();
+    this.log = new IssueLog(this.store);
+    this.form = new ReportForm(this.store, () => this.log.render());
+    this.form.onGoRegister = () => this.show("register");
+    this._wireNav();
+    this.log.render();
+  }
+
+  _wireNav() {
+    document.getElementById("tab-report").addEventListener("click", () => this.show("report"));
+    document.getElementById("tab-register").addEventListener("click", () => this.show("register"));
+    document.querySelectorAll("[data-goto]").forEach(b => b.addEventListener("click", () => this.show(b.dataset.goto)));
+    document.querySelectorAll("[data-scroll]").forEach(b => b.addEventListener("click", () => {
+      const t = document.getElementById(b.dataset.scroll);
+      if (t) t.scrollIntoView({ behavior: "smooth", block: "center" });
+    }));
+  }
+
+  show(view) {
+    const isReport = view === "report";
+    document.getElementById("tab-report").setAttribute("aria-selected", String(isReport));
+    document.getElementById("tab-register").setAttribute("aria-selected", String(!isReport));
+    document.getElementById("view-report").classList.toggle("active", isReport);
+    document.getElementById("view-register").classList.toggle("active", !isReport);
+    if (!isReport) this.log.render();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+}
+
+document.addEventListener("DOMContentLoaded", () => { window.iro = new IROApp(); });
+</script>
+</body>
+</html>

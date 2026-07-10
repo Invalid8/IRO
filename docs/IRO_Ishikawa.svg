@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 780" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="1500" height="780" fill="#ffffff"/>
+<text x="70" y="34" font-size="20" font-weight="700" fill="#15201b">IRO - Ishikawa (Cause-and-Effect) Analysis</text>
+<text x="70" y="56" font-size="13" fill="#4a564f">Root causes of ineffective issue reporting in the AAUA / Akungba-Akoko community</text>
+<line x1="140" y1="410" x2="1150" y2="410" stroke="#15201b" stroke-width="3"/>
+<path d="M1150,340 L1435,340 Q1465,340 1465,370 L1465,450 Q1465,480 1435,480 L1150,480 Z" fill="#1c4b3a"/>
+<text x="1307.5" y="394" fill="#fff" font-size="13.5" font-weight="600" text-anchor="middle">Issues affecting AAUA students</text>
+<text x="1307.5" y="414" fill="#fff" font-size="13.5" font-weight="600" text-anchor="middle">&amp; Akungba indigenes go</text>
+<text x="1307.5" y="434" fill="#fff" font-size="13.5" font-weight="600" text-anchor="middle">under-reported &amp; unresolved</text>
+<line x1="340" y1="410" x2="270" y2="140.0" stroke="#1c4b3a" stroke-width="2.5"/>
+<rect x="160.0" y="100.0" width="220" height="40" rx="8" fill="#e6efe9" stroke="#1c4b3a" stroke-width="1.5"/>
+<text x="270" y="125.0" text-anchor="middle" font-size="13" font-weight="700" fill="#1c4b3a" letter-spacing="0.5">PEOPLE / REPORTERS</text>
+<line x1="317.6" y1="323.6" x2="291.6" y2="323.6" stroke="#1c4b3a" stroke-width="1.5"/>
+<text x="285.6" y="327.6" text-anchor="end" font-size="12" fill="#15201b">Fear of reprisal</text>
+<line x1="300.8" y1="258.79999999999995" x2="274.8" y2="258.79999999999995" stroke="#1c4b3a" stroke-width="1.5"/>
+<text x="268.8" y="262.79999999999995" text-anchor="end" font-size="12" fill="#15201b">Don’t know who to tell</text>
+<line x1="284.0" y1="194.0" x2="258.0" y2="194.0" stroke="#1c4b3a" stroke-width="1.5"/>
+<text x="252.0" y="198.0" text-anchor="end" font-size="12" fill="#15201b">Apathy &amp; low trust</text>
+<line x1="640" y1="410" x2="570" y2="140.0" stroke="#b57e17" stroke-width="2.5"/>
+<rect x="460.0" y="100.0" width="220" height="40" rx="8" fill="#f6ecd6" stroke="#b57e17" stroke-width="1.5"/>
+<text x="570" y="125.0" text-anchor="middle" font-size="13" font-weight="700" fill="#b57e17" letter-spacing="0.5">PROCESS</text>
+<line x1="617.6" y1="323.6" x2="591.6" y2="323.6" stroke="#b57e17" stroke-width="1.5"/>
+<text x="585.6" y="327.6" text-anchor="end" font-size="12" fill="#15201b">No formal channel</text>
+<line x1="600.8" y1="258.79999999999995" x2="574.8" y2="258.79999999999995" stroke="#b57e17" stroke-width="1.5"/>
+<text x="568.8" y="262.79999999999995" text-anchor="end" font-size="12" fill="#15201b">No case tracking / reference</text>
+<line x1="584.0" y1="194.0" x2="558.0" y2="194.0" stroke="#b57e17" stroke-width="1.5"/>
+<text x="552.0" y="198.0" text-anchor="end" font-size="12" fill="#15201b">No feedback loop</text>
+<line x1="940" y1="410" x2="870" y2="140.0" stroke="#2b5e78" stroke-width="2.5"/>
+<rect x="760.0" y="100.0" width="220" height="40" rx="8" fill="#dfeaef" stroke="#2b5e78" stroke-width="1.5"/>
+<text x="870" y="125.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2b5e78" letter-spacing="0.5">COMMUNICATION</text>
+<line x1="917.6" y1="323.6" x2="891.6" y2="323.6" stroke="#2b5e78" stroke-width="1.5"/>
+<text x="885.6" y="327.6" text-anchor="end" font-size="12" fill="#15201b">Town-gown gap</text>
+<line x1="900.8" y1="258.79999999999995" x2="874.8" y2="258.79999999999995" stroke="#2b5e78" stroke-width="1.5"/>
+<text x="868.8" y="262.79999999999995" text-anchor="end" font-size="12" fill="#15201b">Reports reach wrong desk</text>
+<line x1="884.0" y1="194.0" x2="858.0" y2="194.0" stroke="#2b5e78" stroke-width="1.5"/>
+<text x="852.0" y="198.0" text-anchor="end" font-size="12" fill="#15201b">No status updates</text>
+<line x1="340" y1="410" x2="270" y2="680.0" stroke="#2b5e78" stroke-width="2.5"/>
+<rect x="160.0" y="680.0" width="220" height="40" rx="8" fill="#dfeaef" stroke="#2b5e78" stroke-width="1.5"/>
+<text x="270" y="705.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2b5e78" letter-spacing="0.5">TECHNOLOGY / TOOLS</text>
+<line x1="317.6" y1="496.4" x2="291.6" y2="496.4" stroke="#2b5e78" stroke-width="1.5"/>
+<text x="285.6" y="500.4" text-anchor="end" font-size="12" fill="#15201b">No central platform</text>
+<line x1="300.8" y1="561.2" x2="274.8" y2="561.2" stroke="#2b5e78" stroke-width="1.5"/>
+<text x="268.8" y="565.2" text-anchor="end" font-size="12" fill="#15201b">Reliance on word-of-mouth</text>
+<line x1="284.0" y1="626.0" x2="258.0" y2="626.0" stroke="#2b5e78" stroke-width="1.5"/>
+<text x="252.0" y="630.0" text-anchor="end" font-size="12" fill="#15201b">Power / internet gaps</text>
+<line x1="640" y1="410" x2="570" y2="680.0" stroke="#1c4b3a" stroke-width="2.5"/>
+<rect x="460.0" y="680.0" width="220" height="40" rx="8" fill="#e6efe9" stroke="#1c4b3a" stroke-width="1.5"/>
+<text x="570" y="705.0" text-anchor="middle" font-size="13" font-weight="700" fill="#1c4b3a" letter-spacing="0.5">GOVERNANCE / AUTHORITY</text>
+<line x1="617.6" y1="496.4" x2="591.6" y2="496.4" stroke="#1c4b3a" stroke-width="1.5"/>
+<text x="585.6" y="500.4" text-anchor="end" font-size="12" fill="#15201b">Unclear ownership (School vs LGA)</text>
+<line x1="600.8" y1="561.2" x2="574.8" y2="561.2" stroke="#1c4b3a" stroke-width="1.5"/>
+<text x="568.8" y="565.2" text-anchor="end" font-size="12" fill="#15201b">Slow response times</text>
+<line x1="584.0" y1="626.0" x2="558.0" y2="626.0" stroke="#1c4b3a" stroke-width="1.5"/>
+<text x="552.0" y="630.0" text-anchor="end" font-size="12" fill="#15201b">Weak accountability</text>
+<line x1="940" y1="410" x2="870" y2="680.0" stroke="#b57e17" stroke-width="2.5"/>
+<rect x="760.0" y="680.0" width="220" height="40" rx="8" fill="#f6ecd6" stroke="#b57e17" stroke-width="1.5"/>
+<text x="870" y="705.0" text-anchor="middle" font-size="13" font-weight="700" fill="#b57e17" letter-spacing="0.5">ENVIRONMENT / SOCIAL</text>
+<line x1="917.6" y1="496.4" x2="891.6" y2="496.4" stroke="#b57e17" stroke-width="1.5"/>
+<text x="885.6" y="500.4" text-anchor="end" font-size="12" fill="#15201b">Past unresolved cases</text>
+<line x1="900.8" y1="561.2" x2="874.8" y2="561.2" stroke="#b57e17" stroke-width="1.5"/>
+<text x="868.8" y="565.2" text-anchor="end" font-size="12" fill="#15201b">Distance &amp; security fears</text>
+<line x1="884.0" y1="626.0" x2="858.0" y2="626.0" stroke="#b57e17" stroke-width="1.5"/>
+<text x="852.0" y="630.0" text-anchor="end" font-size="12" fill="#15201b">Anonymity concerns</text>
+</svg>
